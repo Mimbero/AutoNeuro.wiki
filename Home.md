@@ -1,26 +1,27 @@
 # Welcome to the AutoNeuro wiki!
-AutoNeuro is a system for real-time fMRI analysis, designed to connect directly to a scanner and process data as it’s acquired. The data is taken from the scanner in real time, and following analysis, is used by AutoNeuro to change the experiment that is being delivered to the participant. \n
+AutoNeuro is a system for real-time fMRI analysis, designed to connect directly to a scanner and process data as it’s acquired. The data is taken from the scanner in real time, and following analysis, is used by AutoNeuro to change the experiment that is being delivered to the participant.  
 
 Because of this, setup requires more configuration than a standard Python package. 
 
 # 📚 Wiki Contents
 
-This wiki is divided into four sections: \n
+This wiki is divided into four sections:
 
-1. [AutoNeuro Architecture](./AutoNeuro_Architecture) \n
-What AutoNeuro does at the most basic level - overview of what it is used for. \n
+1.  [AutoNeuro Architecture](./AutoNeuro_Architecture)
+> What AutoNeuro does at the most basic level - overview of what it is used for.
 
-2. [Online Set-up](./Online_Setup) \n
-Step-by-step systems-level guide to replicating the real-time system used in our pilot study. Think scanner connection, experiment delivery. \n
+2. [Online Set-up](./Online_Setup)
+> Step-by-step systems-level guide to replicating the real-time system used in our pilot study. Think scanner connection, experiment delivery. 
 
-3. [Project Structure](./Project_Structure) \n
-Specifics of the AutoNeuro folder hierarchy, key scripts, and how data flows through the system, where you can configure AutoNeuro settings. \n
+3. [Project Structure](./Project_Structure)
+> Specifics of the AutoNeuro folder hierarchy, key scripts, and how data flows through the system, where you can configure AutoNeuro settings. 
 
-4. [Integrating Your Own Experiment](./Integrating_own_Experiment) \n
-How to adapt AutoNeuro to your own experimental design, including where to insert task logic. \n
+4. [Integrating Your Own Experiment](./Integrating_own_Experiment)
+> How to adapt AutoNeuro to your own experimental design, including where to insert task logic.
 
 
 # 💡 Quick Links
 
-[Installation guide](./Installation_Guide) \n
-[FAQ](./FAQ) \n
+[Installation guide](./Installation_Guide) 
+
+[FAQ](./FAQ)
