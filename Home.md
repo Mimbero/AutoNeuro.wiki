@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="logo_wiki.png" alt="Project Logo" width="700">
+</p>
+
 # Welcome to the AutoNeuro wiki!
 AutoNeuro is a system for real-time fMRI analysis, designed to connect directly to a scanner and process data as it’s acquired. The data is taken from the scanner in real time, and following analysis, is used by AutoNeuro to change the experiment that is being delivered to the participant.  
 
