@@ -1,7 +1,7 @@
 %%-----------------------------------------
 %% AUTOMATIC NEUROSCIENTIST PROJECT STRUCTURE
 %%-----------------------------------------
-
+```mermaid
 graph TD
 
 %% Top Level
@@ -59,3 +59,4 @@ class PR1,PR2 presentation;
 class U1,U2,U3 utils;
 class T1 tasks;
 class O1,O2,O3 output;
+```
