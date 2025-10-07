@@ -14,6 +14,7 @@ This wiki is divided into four sections:
 2. [Project Structure](./Project_Structure)
 > Specifics of the AutoNeuro folder hierarchy, key scripts, and how data flows through the system, where you can configure AutoNeuro settings. 
 
+
 3. [Online Set-up](./Online_Setup)
 > Step-by-step systems-level guide to replicating the real-time system used in our pilot study. Think scanner connection, experiment delivery. 
 
