@@ -58,7 +58,7 @@ When the scanner sends data, it can specify which configuration to use, or you c
 AutoNeuro's acquisition module (`processing/acquisition.py`) connects to gadgetron as a client. It takes slices in until it has the expected number of slices for a volume, and pushes them as a whole volume through the processing pipeline, which then lead to the change in task, closing the loop.
 
 # Summary
-
+```
 +-------------------------------------------------------------+
 |                       fMRI Scanner                          |
 |-------------------------------------------------------------|
@@ -88,4 +88,4 @@ AutoNeuro's acquisition module (`processing/acquisition.py`) connects to gadgetr
 | - Drives stimulus presentation                              |
 | - Provides adaptive feedback to particiant                  |
 +-------------------------------------------------------------+
-
+```
