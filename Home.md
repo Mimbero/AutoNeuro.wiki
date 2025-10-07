@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/Mimbero/AutoNeuro/logo_wiki.png" alt="Project Logo" width="700">
+  <img src="https://github.com/Mimbero/AutoNeuro/blob/main/logo_wiki.png" alt="Wiki Logo" width="600">
 </p>
 
 # Welcome to the AutoNeuro wiki!
