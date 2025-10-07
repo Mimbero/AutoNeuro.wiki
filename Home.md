@@ -10,11 +10,13 @@ This wiki is divided into four sections:
 1.  [AutoNeuro Design](./AutoNeuro_Design)
 > What AutoNeuro does at the most basic level - overview of how it interacts with the scanner and participant, and what it is used for.
 
-2. [Online Set-up](./Online_Setup)
+
+2. [Project Structure](./Project_Structure)
+> Specifics of the AutoNeuro folder hierarchy, key scripts, and how data flows through the system, where you can configure AutoNeuro settings. 
+
+3. [Online Set-up](./Online_Setup)
 > Step-by-step systems-level guide to replicating the real-time system used in our pilot study. Think scanner connection, experiment delivery. 
 
-3. [Project Structure](./Project_Structure)
-> Specifics of the AutoNeuro folder hierarchy, key scripts, and how data flows through the system, where you can configure AutoNeuro settings. 
 
 4. [Integrating Your Own Experiment](./Integrating_own_Experiment)
 > How to adapt AutoNeuro to your own experimental design, including where to insert task logic.
