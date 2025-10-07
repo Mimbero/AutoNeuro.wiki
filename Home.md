@@ -7,8 +7,8 @@ Because of this, setup requires more configuration than a standard Python packag
 
 This wiki is divided into four sections:
 
-1.  [AutoNeuro Architecture](./AutoNeuro_Architecture)
-> What AutoNeuro does at the most basic level - overview of what it is used for.
+1.  [AutoNeuro Design](./AutoNeuro_Design)
+> What AutoNeuro does at the most basic level - overview of how it interacts with the scanner and participant, and what it is used for.
 
 2. [Online Set-up](./Online_Setup)
 > Step-by-step systems-level guide to replicating the real-time system used in our pilot study. Think scanner connection, experiment delivery. 
