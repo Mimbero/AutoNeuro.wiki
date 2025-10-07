@@ -90,4 +90,4 @@ AutoNeuro's acquisition module (`processing/acquisition.py`) connects to gadgetr
 +-------------------------------------------------------------+
 ```
 
-In the end, you can design the specifics of the throughput however you want, so long as the slices come into AutoNeuro one at a time, in a format that it can read. Our set-up has them immediately given as 2D matrices, which are fed in at `processing/DataAcquisition.acquistion._handle_online_fmri` until a whole volume is obtained.
+In the end, you can design the specifics of the throughput however you want, so long as the slices come into AutoNeuro one at a time, in a format that it can read. Our set-up has them immediately given as 2D matrices, which are fed in at `processing/acquistion.DataAcquisition._handle_online_fmri` until a whole volume is obtained.
