@@ -5,7 +5,7 @@
 graph TD
 
 %% Top Level Entry Point
-A["main/realtime_main.py<br>(Entry point)"] --> B["MainApplication"]
+A["core/main.py<br>(Entry point)"] --> B["MainApplication"]
 
 %% Core Components
 B --> C["core/config.py<br>(Configuration)"]
