@@ -6,8 +6,8 @@ Whilst we cannot provide direct assistance with your specific fMRI hardware set-
 
 In our set-up, we use 3 different machines:
 
-1. The fMRI scanner (crazy, we know)
-2. The standard stimulus PC, normally used for regular experiment presentation to participants
+1. The fMRI scanner (*who'd have thought!*)
+2. The standard stimulus PC, normally used for regular experiment presentation to participants.
 3. An intermediate reconstruction PC that uses [Gadgetron](https://gadgetron.readthedocs.io/en/latest/) for throughput.
 
 ## Component Set-up
