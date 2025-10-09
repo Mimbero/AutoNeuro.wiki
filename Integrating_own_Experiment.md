@@ -61,7 +61,7 @@ The id, type, user defined dimensions, and description must be given in each ele
 
 With `task_space.json` defined, we now need to provide the stimuli that will populate the task space.
 
-For each "id" provided in the `task_space.json`, there must be at least one folder with that id. An example of the file layout can be found in `tasks/example_tasks_structure/generated`.
+For each "id" provided in the `task_space.json`, there must be at least one folder with that id. A few example files have been placed in `tasks/example_tasks_structure` to show you how things are structured.
 
 As an example, for the "1back_auditory_neutral" task id shown above, there must be a folder "1back_auditory_neutral_variant_1". 
 - Within this folder will be the list of stimuli that will be presented for this task, in order, labelled with "stimulus_n" as a suffix, where n is the number of the stimulus. 
