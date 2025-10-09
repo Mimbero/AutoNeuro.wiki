@@ -30,3 +30,16 @@ With our example experiment laid out, we can follow through the design to unders
 - The metric taken from the task, is now associated with the location in the task space that was sampled. The agent uses this information to select where next in the space to sample.  
 > - The optimiser will choose the next place to sample based on its hyper-parameters, which dictate how much the algorithm will search the space, and how much it will exploit areas where it has found abnormally high metric values.  
 - As this loop continues, the agent will search the task space until a manifold of metric values is mapped onto the search space. This effectively provides the user with an overview, across the task space, of how exactly the given metric varies. 
+
+## Task Selection Structure
+
+The task structure is built to run in blocks. Each block is a different type of task from the task space (see [here](https://github.com/Mimbero/AutoNeuro/wiki/Integrating_own_Experiment#task_spacejson) for more info on making a task space), with each task type being selected by the Bayesian Optimiser based on the [search metric](https://github.com/Mimbero/AutoNeuro/wiki/Integrating_own_Experiment#search-metric) used.  
+  
+
+![task_selection(1)](https://github.com/user-attachments/assets/0636bbcc-b3bb-471d-bc90-3b16d796d43c)
+
+
+The animation shown above is using dummy data, but should make the task selection process more clear. The task space has a discrete number of task types (top left). For each task block presented to the participant (bottom), the summary metric is taken from the participant's brain. This metric is taken in by the Bayesian Optimiser (top right) and used to inform the choice of next task to sample. That task is then presented to the participant, and the process repeats. 
+
+
+
