@@ -55,7 +55,7 @@ The `.json` is formatted as in the example file in `/tasks`. The file requires a
 The id, type, user defined dimensions, and description must be given in each element of the "tasks" list.  
   
 **NOTE Since the `task_space.json` file is what the Optimiser uses to determine where tasks are in the search space, there must be one of these elements per point in the space you are searching - i.e., one "tasks" entry for every point on the 3D space above.  
-> Note also, that when making a more "discretised" version of the space such as this one, a Matern BOpt kernel is best suited for the search, which is used by default. If the values you use are more abundant and continuous (say, some property of the presented stimuli) then an RBF kernel is likely better suited. You can change the kernel type in `core/config.py` by changing the `kernel_type` variable to those listed. If you would prefer, you can also add your own kernel type in `managers/bayesian_optimizer.py`. Search the file for `if self.kernel_type` and add your kernel to the end of the `elif` train.
+> Note also, that when making a more "discretised" version of the space such as this one, a Matern BOpt kernel is best suited for the search, which is used by default. If the values you use are more abundant and continuous (say, some property of the presented stimuli) then an RBF kernel is likely better suited. You can change the kernel type in `tasks/config.json` by changing the `kernel_type` variable to those listed. If you would prefer, you can also add your own kernel type in `managers/bayesian_optimizer.py`. Search the file for `if self.kernel_type` and add your kernel to the end of the `elif` train.
 
 ### Task directories
 
@@ -87,13 +87,13 @@ The search metric is the value that we are mapping across the search space durin
 3. Now, to change the metric you use in the code, first go to `processing/metrics.py`. 
 4. The class "MetricsCalculator" contains built-in functions for various options for metrics. To add your own, simply add a function inside MetricsCalculator that computes your metric. **Note, for the function to work with the built-in Bayesian Optimiser, the value outputted must be a single float value per block of recording (an overview of the block structure of task presentation can be found [here](./AutoNeuro_Design).
 5. Then, in the same class, navigate to the `compute_target_metric` function. In the set of if statements, add your function in the same fashion as those found here, with an appropriate `metric_func_name` as an identifier.
-6. Then, in `core/config.py`, in the Config class, edit the `target_metric` variable to be the metric_func_name that you labelled your function with previously.  
+6. Then, in `tasks/config.json`, edit the `target_metric` variable to be the metric_func_name that you labelled your function with previously.  
 
 And that's it! AutoNeuro will now use your function to compute your metric, and search the task space with it. The program will also log your metric during runtime.
 
 ## Search-Model Parameters
 
-Found in the `Bayesian optimiser parameters` section of `core/config.py`, these are the parameters and settings that alter the optimisers behaviour:
+Found in the `Bayesian optimiser parameters` section of `tasks/config.json`, these are the parameters and settings that alter the optimisers behaviour:
 - bayesian_min_samples - the number of random samples of the space that will be taken before for initial optimiser training before it kicks in and starts selecting points in the space.
 
 ### Kernel Settings 
@@ -124,9 +124,9 @@ There are multiple Configuration variables that you need to be aware of when run
   
 To allow you to test the system without having to be connected to a scanner, you can enable offline mode and run the system. 
 
-- In `core/config.py`, set the `offline_mode` variable to `True` in the `create_default` function.
+- In `tasks/config.json`, set the `offline_mode` variable to `True` in the `create_default` function.
 - Offline mode changes the acquisition process so that instead of listening for slices coming in from the scanner, it instead pulls in a volume `Data/testData`.
-- It then waits for however long you have set the TR to be in `core/config.py` to simulate receiving the volumes from the scanner.
+- It then waits for however long you have set the TR to be in `tasks/config.json` to simulate receiving the volumes from the scanner.
 - You should therefore can take one of your own existing 4D NifTi file, separate it into individual volumes using these commands depending on your preference:
 
 | **Pipeline** | **Command / Code** |
@@ -141,7 +141,7 @@ and store the output in the `Data/testData` folder.
 - The outputs you get for the optimiser search will of course be meaningless, but offline mode allows you to test that registration is working properly, that your stimuli are being presented correctly, that the search is indeed working, etc, without you having to waste expensive scanner time on testing the system, freeing it up for actual experiments.
 
 ## Misc Configs
-We have divided the config into small categories for ease of navigation in the `core/config.py` file. They are as follows:
+We have divided the config into small categories for ease of navigation in the `tasks/config.json` file. They are as follows:
 
 - core experiment parameters
 - timing parameters
@@ -152,6 +152,7 @@ We have divided the config into small categories for ease of navigation in the `
 - bayesian optimisation parameters
 - task space parameters
 - display parameters
+- rest duration (by default AutoNeuro has a block of rest between each task block. If you want there to be no rest between tasks, just set this to 1 second).
 
 Each is relatively self explanatory (the optimiser parameters are explained in more detail above in the [Search-Model Parameters](#search-mode-parameters) section), and each is commended with other options or useful information.
 
@@ -163,7 +164,7 @@ There are also some other points at which you can make your own edits to the str
 By default the agent that decides which part of the space to sample next is a Bayesian Optimiser (BOpt). Whilst this approach allows a balance of exploration and exploitation of the space, there is no reason why AutoNeuro *must* use BOpt. You can use Heuristic or rule based agents, finite state machines, reinforcement learning agents, regressions, whatever you would like! 
 > 1. To change the agent, go to `/managers/agent.py`, and insert a function which performs the task selection the space in the same way that the example agents in the file already do. 
 > 2. In the same file, go to the "`choose_next_task`" function, and add an if statement in the same style as those already there, and set the config.agent_type name to an appropriate name for your added agent, with the return being use of the given agent function that you just wrote. 
-> 3. Then in `/core/config.py` change the "agent_type" variable to the name you have set in step 2.
+> 3. Then in `tasks/config.json` change the "agent_type" variable to the name you have set in step 2.
 > That's it! AutoNeuro will now use your agent to search the space with the metric you defined. You may benefit from adding hyper-parameter config options for the agent to make it easier to tune the agent during testing.
 
 ## Preprocessing Steps
