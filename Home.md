@@ -32,3 +32,9 @@ This wiki is divided into four sections:
 [Installation guide](./Installation_Guide) 
 
 [FAQ](./FAQ)
+
+
+If you have any specific questions about implementing AutoNeuro for your own system, feel free to reach out to either of us:  
+Oli Sherwood: oliver.sherwood@kcl.ac.uk  
+David Haydock: d.haydock@ucl.ac.uk  
+we'd be happy to help if we can!
