@@ -39,7 +39,7 @@ The task structure is built to run in blocks. Each block is a different type of 
 ![task_selection(1)](https://github.com/user-attachments/assets/0636bbcc-b3bb-471d-bc90-3b16d796d43c)
 
 
-The animation shown above is using dummy data, but should make the task selection process more clear. The task space has a discrete number of task types (top left). For each task block presented to the participant (bottom), the summary metric is taken from the participant's brain. This metric is taken in by the Bayesian Optimiser (top right) and used to inform the choice of next task to sample. That task is then presented to the participant, and the process repeats. 
+The animation shown above is using dummy data, but should make the task selection process more clear. The task space has a discrete number of task types (top left). For each task block presented to the participant (bottom), the summary metric is taken from the participant's brain. This metric is taken in by the Bayesian Optimiser (top right) and used to inform the choice of next task to sample. That task is then presented to the participant, and the process repeats, thereby closing the loop.
 
 
 
