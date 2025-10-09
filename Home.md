@@ -26,13 +26,7 @@ This wiki is divided into four sections:
 4. [Integrating Your Own Experiment](./Integrating_own_Experiment)
 > How to adapt AutoNeuro to your own experimental design, including where to insert task logic.
 
-
-# 💡 Quick Links
-
-[Installation guide](./Installation_Guide) 
-
-[FAQ](./FAQ)
-
+# Contact Us
 
 If you have any specific questions about implementing AutoNeuro for your own system, feel free to reach out to either of us:  
 Oli Sherwood: oliver.sherwood@kcl.ac.uk  
