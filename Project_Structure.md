@@ -6,23 +6,39 @@ AutoNeuro has been designed to be modular, to make using it as simple as possibl
 graph TD
 
 %% Top Level Entry Point
-A["core/main.py<br>(Entry point)"] --> B["MainApplication"]
+subgraph MAIN["Main Process"]
+    A["User Config<br/>(AutoNeuro Configuration Settings)"]
+    B["Master Run Loop<br/>(Real-Time Loop Process)"]
+    A --> B
 
-%% Core Components
-B --> C["core/config.py<br>(Configuration)"]
-B --> D["core/pipeline.py<br>(Pipeline Orchestrator)"]
+    C["Task Loader<br/>(Loads Selected Task to Presentation Child Process)"]
+    B --> C
 
-%% Subsystems under Pipeline
-D --> E["managers/<br>(Block, Task, Timing Managers)"]
-D --> F["processing/<br>(Acquisition, Processing, Metrics)"]
-D --> G["presentation/<br>(StimPresenter, Window Manager)"]
-D --> H["utils/<br>(Logging, Errors, ExperimentManager)"]
+    D["Compute Metric<br/>(Computes Brain Metric per Task Block)"]
+    E["Agent<br/>(Chooses Next Task based on Mapping)"]
+    D --> E
 
-%% Resources
-C --> I["tasks/<br>(Task Space Definitions)"]
+    E --> B
+end
 
-%% Outputs
-H --> J["data/<br>(Logs, Results, Temp Files)"]
+%% Acquisition Process
+subgraph ACQ["Acquisition Child Process"]
+    F["Acquisition<br/>(Obtains Volumes from Scanner)"]
+    G["Volume Preprocessing<br/>(Preprocess volumes from acquisition)"]
+    F --> G
+end
+
+%% Presentation Process
+subgraph PRES["Presentation Child Process"]
+    H["Presentation Process<br/>(Stimulus Presenter, Window Renderer, Participant Response Logger)"]
+end
+
+%% Cross-process relationships
+B --> F
+G --> D
+
+C --> H
+H --> B
 
 ```
 
