@@ -19,6 +19,9 @@ subgraph MAIN["Main Process"]
     D --> E
 
     E --> B
+
+    S["Utils<br/>(Logs program behaviour, saves results, handles errors)"]
+    B --> S
 end
 
 %% Acquisition Process
@@ -30,7 +33,7 @@ end
 
 %% Presentation Process
 subgraph PRES["Presentation Child Process"]
-    H["Presentation Process<br/>(Stimulus Presenter, Window Renderer, Participant Response Logger)"]
+    H["Presentation<br/>(Stimulus Presenter, Window Renderer, Participant Response Logger)"]
 end
 
 %% Cross-process relationships
@@ -47,17 +50,20 @@ For pointers to where you can edit the modules to run your own experiments, see 
 
 # Module Overview
 
-| **Layer** | **Modules** | **Description** |
-|------------|-------------|-----------------|
-| **Entry Point** | `core/main.py` | Launches the experiment and initialises the main application. |
-| **Core** | `core/config.py` | User configuration of experiment design and important parameters. |
-| **Core** | `core/pipeline.py` | Handles the main real-time loop in a separated thread. |
-| **Managers** | `managers/` | Control structure, timing, and task selection (i.e., Bayesian Optimiser). |
-| **Processing** | `processing/` | Data acquisition, preprocessing, and metric computation. |
-| **Presentation** | `presentation/` | Handles visual and audio presentations to the participant interface. |
-| **Utilities** | `utils/` | Logging, error handling, and experiment management. |
-| **Resources** | `tasks/` | Contains task-space definitions and stimuli. |
-| **Outputs** | `data/` | Stores runtime logs, results, and temporary files, and data for offline testing. |
+| **Module** | **Codebase** | **Process** | **Description** |
+|------------|-------------|-----------------|-----------------|
+| **User Config** | `autoNeuro/core/config.py` | Main | User configuration settings for program. |
+| **Master Run Loop** | `autoNeuro/core/main.py` | Main | Main Orchestrator of program. |
+| **Task Loader** | `autoNeuro/core/task_loader.py` | Main | Loads chosen task from `tasks/` to send to presentation process. |
+| **Metrics** | `autoNeuro/processing/metrics.py` | Main | Computes brain metric for given task block. |
+| **Agent** | `autoNeuro/agent/agent.py` | Main | Chooses next task based on task space and brain metric mapping. |
+| **Presentation** | `autoNeuro/presentation/presentation_manager.py` | Presentation | Presents the loaded task to the participant. |
+| **Acquisition** | `autoNeuro/processing/acquisition.py` | Acquisition | Receives volumes from the scanner. |
+| **Volume Processing** | `autoNeuro/processing/processing.py` | Acquisition | Applies preprocessing to received volumes and sends them to main process. |
+
+
+
+
 
 # Module Specifics
 
