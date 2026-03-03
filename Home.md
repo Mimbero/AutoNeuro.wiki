@@ -21,11 +21,11 @@ The wiki is divided into four sections:
 > Specifics of the AutoNeuro folder hierarchy, key modules, how data flows through the system, where you can configure AutoNeuro settings. 
 
 
-3. [Setting up Hardware for Real‐Time Image Throughput](./Setting-up-Hardware-for-Real‐Time-Image-Throughput)
+3. [Hardware Set‐up](./Hardware-Set‐up)
 > Step-by-step systems-level guide to replicating the real-time system used in our pilot study. Scanner connection, experiment delivery. 
 
 
-4. [Running AutoNeuro](./Running-AutoNeuro
+4. [Running AutoNeuro](./Running-AutoNeuro)
 > Example of how to run AutoNeuro with the default configuration, and how to adapt AutoNeuro to your own experimental design, including where to insert task logic.
 
 # Contact Us
