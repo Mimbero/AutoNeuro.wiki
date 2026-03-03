@@ -1,8 +1,47 @@
+# Initial Testing
+
+Before implementing your own experiment, we recommend you first test the default implementation of AutoNeuro using offline mode.
+
+## Offline Mode
+  
+To allow you to test the system without having to be connected to a scanner, you can enable offline mode and run AutoNeuro using NifTI files from a folder on your PC. 
+
+1. In `core/config.py`, set the `offline_mode` variable to `True`. Offline mode changes the acquisition process so that instead of listening for slices coming in from the scanner, it pulls in volumes from `Data/testData`.
+3. set tr_in_seconds in `core/config.py` to your desired TR - offline mode uses this value to dictate how often it forwards volumes into the system.
+4. Take your own existing 4D NifTi file, separate it into individual volumes using these commands depending on your preference:
+
+| **Pipeline** | **Command / Code** |
+|---------------|--------------------|
+| **FSL** | `fslsplit input_func.nii.gz output_prefix -t` |
+| **AFNI** | `3dTsplit4D -prefix volume -suffix .nii input_func.nii.gz` |
+| **SPM (MATLAB)** | ```V = spm_vol('input_func.nii'); for i = 1:numel(V)<br> spm_write_vol(V(i), spm_read_vols(V(i)));end``` |
+| **Python (nibabel)** | ```img = nib.load('input_func.nii.gz') data = img.get_fdata() for i in range(data.shape[3]): nib.save(nib.Nifti1Image(data[..., i], img.affine, img.header), f'volume_{i:04d}.nii.gz')``` |
+
+and store the output in the `Data/testData` folder. 
+
+5. if you haven't set up the virtual environment (venv). The project runs in Python 3.10, so ensure you have python3.10 installed on your PC.
+
+Following download, navigate to the root project folder, and create a virtual environment using your instance of python 3.10: then execute the following commands:
+`python -m venv .venv`
+Then, activate the environment:
+`source .venv/bin/activate'
+And install dependencies the from the requirements list in the project:
+`pip install -r requirements.txt'
+
+To run AutoNeuro, execute:
+`python run_experiment.py'.
+
+This will execute the default implementation of AutoNeuro. The results and behaviour of AutoNeuro will of course be nonsensical, as it applies the design of our demonstration study to your own NifTI images. Regardless, you can get a feel of how the system operates in real time for the user, and what you can expect outputs to be.
+
+Note: we recommend where possible you use a PC that has two screens, and set screen_number in `core/config.py' to 1. The default screen is 0. If you only have a single screen on your PC, the real time running and the presentation of stimuli will happen on the same screen.
+
+6. To check results after AutoNeuro runs, see the folder results/results_YYYYMMDD_HHMMSS, the time stamp of course corresponding to when you ran it.
+
 # Primary Set-up points
 
 There are three main areas in which edits need to be made to run your own experiments using AutoNeuro.
 
-1. search space
+1. experiment space
 2. search metric
 3. hyper-parameters
 
@@ -120,25 +159,7 @@ Found in the `Bayesian optimiser parameters` section of `tasks/config.json`, the
 
 There are multiple Configuration variables that you need to be aware of when running AutoNeuro.
 
-## Offline Mode
-  
-To allow you to test the system without having to be connected to a scanner, you can enable offline mode and run the system. 
 
-- In `tasks/config.json`, set the `offline_mode` variable to `True` in the `create_default` function.
-- Offline mode changes the acquisition process so that instead of listening for slices coming in from the scanner, it instead pulls in a volume `Data/testData`.
-- It then waits for however long you have set the TR to be in `tasks/config.json` to simulate receiving the volumes from the scanner.
-- You should therefore can take one of your own existing 4D NifTi file, separate it into individual volumes using these commands depending on your preference:
-
-| **Pipeline** | **Command / Code** |
-|---------------|--------------------|
-| **FSL** | `fslsplit input_func.nii.gz output_prefix -t` |
-| **AFNI** | `3dTsplit4D -prefix volume -suffix .nii input_func.nii.gz` |
-| **SPM (MATLAB)** | ```V = spm_vol('input_func.nii'); for i = 1:numel(V)<br> spm_write_vol(V(i), spm_read_vols(V(i)));end``` |
-| **Python (nibabel)** | ```img = nib.load('input_func.nii.gz') data = img.get_fdata() for i in range(data.shape[3]): nib.save(nib.Nifti1Image(data[..., i], img.affine, img.header), f'volume_{i:04d}.nii.gz')``` |
-
-and store the output in the `Data/testData` folder. 
-
-- The outputs you get for the optimiser search will of course be meaningless, but offline mode allows you to test that registration is working properly, that your stimuli are being presented correctly, that the search is indeed working, etc, without you having to waste expensive scanner time on testing the system, freeing it up for actual experiments.
 
 ## Misc Configs
 We have divided the config into small categories for ease of navigation in the `tasks/config.json` file. They are as follows:
