@@ -11,7 +11,7 @@ Because of this is, rather than making this a pip install that you you have to d
 
 This wiki is divided into four sections:
 
-1.  [AutoNeuro Design](./AutoNeuro_Design)
+1.  [AutoNeuro Design](./AutoNeuro's Design)
 > What AutoNeuro does at the most basic level - overview of how it interacts with the scanner and participant, and what it is used for.
 
 
