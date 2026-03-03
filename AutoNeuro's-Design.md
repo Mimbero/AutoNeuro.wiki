@@ -1,10 +1,13 @@
 ## Moving through the closed loop
 
-- We begin in the "experiment space", shown on the left side of the figure below. This is the set of possible experimental conditions, all of which are situated in a shared space. From our set of possible tasks, an initial task is chosen by the user, or can be chosen randomly.  
-- Upon starting scanning, the participant is presented with the chosen task. 
-- As they are participating in the task, volumes are subject to real time reconstruction, and fed into AutoNeuro. For each new volume, the preprocessing is applied, masks are applied to isolate ROIs, and the user-defined brain metric is computed to summarise brain activity for the current experimental block.
+- We begin in the "experiment space", shown on the left side of the figure below. This is the set of possible experimental conditions, all of which are situated in a shared space. From our set of possible tasks, an initial task is chosen by the user, or can be chosen randomly. 
+
+<img width="1214" height="1094" alt="autoneuro_overview" src="https://github.com/user-attachments/assets/a6f4278d-29c3-4d01-82f5-351b534a2bff" />
+ 
+- Upon starting scanning, the participant is presented with the chosen task (top). 
+- As they are participating in the task, volumes are subject to real time reconstruction, and fed into AutoNeuro. For each new volume, the preprocessing is applied, masks are applied to isolate ROIs, and the user-defined brain metric is computed to summarise brain activity for the current experimental block (right).
 - Following completion of a block, observed brain metrics are fed to the "agent" with their associated experimental conditions. 
-- The mapping of brain metric to experiment space is what the agent uses to choose where in the experiment space to sample next. 
+- The mapping of brain metric to experiment space is what the agent uses to choose where in the experiment space to sample next (bottom). 
 - As this loop continues, the agent will search the task space until a manifold of metric values is mapped onto the experiment space. This effectively provides the user with an overview, across the task space, of how the given metric varies. 
 
 # General Design
