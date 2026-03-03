@@ -3,24 +3,26 @@
 </p>
 
 # Welcome to the AutoNeuro wiki!
-AutoNeuro is a system for real-time fMRI analysis, designed to connect directly to a scanner and process data as it’s acquired. The data is taken from the scanner in real time, and following analysis, is used by AutoNeuro to change the experiment that is being delivered to the participant.  
+AutoNeuro is a system for real-time neuroadaptive fMRI analysis. The data is taken from the scanner in real-time, and following analysis, is used by AutoNeuro to change the experiment that is being delivered to the participant.
 
-Because of this is, rather than making this a pip install that you you have to dig into Python system folders to edit, we've instead opted to give a tutorial here to show you what needs changing where, so that you can set up the system for your own experiment more quickly.
+Because the neuroadaptive approach requires experiment presentation, image capture, preprocessing and analysis all in one ecosystem, we have opted not to make this a Python package that you'd install with pip. Instead, we provide a default set-up that operates in a modular system. This allows the system to be a framework for neuroadaptive experiment design that is flexible to different user goals.
+
+We provide this wiki to explain the different modular parts of the system, and where they are situated in the code base. This allows you as the user to adjust the system to your needs, without having to dig through internal scripts.
 
 # 📚 Wiki Contents
 
-This wiki is divided into four sections:
+The wiki is divided into four sections:
 
 1.  [AutoNeuro Design](./AutoNeuro's-Design)
-> What AutoNeuro does at the most basic level - overview of how it interacts with the scanner and participant, and what it is used for.
+> What AutoNeuro does at the most basic level - overview of how it interacts with the scanner and participant.
 
 
 2. [Project Structure](./Project-Structure)
-> Specifics of the AutoNeuro folder hierarchy, key scripts, and how data flows through the system, where you can configure AutoNeuro settings. 
+> Specifics of the AutoNeuro folder hierarchy, key modules, how data flows through the system, where you can configure AutoNeuro settings. 
 
 
 3. [Setting up Hardware for Real‐Time Image Throughput](./Setting-up-Hardware-for-Real‐Time-Image-Throughput)
-> Step-by-step systems-level guide to replicating the real-time system used in our pilot study. Think scanner connection, experiment delivery. 
+> Step-by-step systems-level guide to replicating the real-time system used in our pilot study. Scanner connection, experiment delivery. 
 
 
 4. [Integrating Your Own Experiment](./Integrating-your-own-Experiment)
