@@ -1,43 +1,58 @@
+## Moving through the closed loop
+
+- We begin in the "experiment space", shown on the left side of the figure below. This is the set of possible experimental conditions, all of which are situated in a shared space. From our set of possible tasks, an initial task is chosen by the user, or can be chosen randomly.  
+- Upon starting scanning, the participant is presented with the chosen task. 
+- As they are participating in the task, volumes are subject to real time reconstruction, and fed into AutoNeuro. For each new volume, the preprocessing is applied, masks are applied to isolate ROIs, and the user-defined brain metric is computed to summarise brain activity for the current experimental block.
+- Following completion of a block, observed brain metrics are fed to the "agent" with their associated experimental conditions. 
+- The mapping of brain metric to experiment space is what the agent uses to choose where in the experiment space to sample next. 
+- As this loop continues, the agent will search the task space until a manifold of metric values is mapped onto the experiment space. This effectively provides the user with an overview, across the task space, of how the given metric varies. 
+
 # General Design
 
 Any prospective users of AutoNeuro need to understand that there are three main means by which they can modify the system to investigate their own hypotheses:
-1. the task space
-> - The task space is what it is that the user wants to search across in the closed loop system. It is made up by a user defined number of dimensions along which aspects of the possible task presented to the user can vary.
-2. the metric to maximise or minimise
-> - What brain measure it is that the user wants to search the task space with, so they can find where in the given search space the metric is at its maximum or minimum.
-3. The parameters of the system to allow an effective search of the space with the given metric.
-> - hyper-parameters that tune the interaction between the search space and the metric.  
+1. the experiment space
+> - The experiment space is what it is that the user wants to search across in the closed loop system. It is made up by a user defined number of dimensions along which variation in the experiment presented to the participant can vary. Stimuli/tasks are embedded in a shared space.
+2. the brain metric
+> - This is the brain measure it is that the user wants to search the task space with. It is the metric taken from fMRI recording that is mapped onto the experiment space.
+3. the agent and its configuration
+> - The agent is the part of the system that chooses which stimulus and/or task to sample next. It takes the observed relationship between the experiment space (1) and the measured brain metric (2) and suggests the next task/stimulus to present to the participant based on its internal modelling and user-defined parameters.
 
-## Worked Example
+The following sections will provide a conceptual overview of each of these three modules.
 
-In our basic example, lets say that we are interested in how participants respond to different stimulus types of different n-back tasks, and want to see to what extent the stimulus types effect connectivity in the visual cortex. We want to find the maximal connectivity across these tasks.
-1. our search space is two-dimensional.
-- One axis of the space indicates the set of stimulus types that can be presented (say, auditory, visual images, auditory and visual images, and movies)
-- The second axis is task difficulty (so n-backs 1, 2, etc).
+## 1. Experiment Space
 
-2. Since we are interested in visual cortex connectivity, we define some visual cortex mask, compute a functional connectivity (FC) matrix in the mask, and compute the mean. This is our target metric.
+- The set of stimuli and tasks that the participant can be exposed to is predefined before the experiment takes place. We create a structure that situates all these experimental conditions in a shared space - the "experiment space".
+- To do this, we define a set of dimensions along which the proposed tasks and/or stimuli vary. We situate every experimental condition within a space that is defined by these dimensions. 
+- If we had 3 dimensions for example, then each experimental condition would have 3 coordinates to describe its location in the experiment.
 
-## Moving through the closed loop
+## 2. Brain Metric
 
-With our example experiment laid out, we can follow through the design to understand how it works.
+- The metric used to measure brain response to the presented task.
+- To obtain the target brain metric, incoming volumes are first preprocessed. By default, preprocessing steps include registration, optional ROI masking and segmentation and motion correction. The segmentation and motion correction, along with drift polynomials and constants, are regressed out during analysis.
+- In our default implementation, data is analysed via a general linear model (GLM). The chosen measure from the brain (say, the average activation in an ROI) is measured per task block, with one HRF convolved regressor used per block. Nuisance metrics (see point above) are also included to regress them out of the signal. 
+- In our demonstration study (see paper), we took the difference between the z-statistic of two different ROIs in the brain. In practice, this metric can be anything the user would like; connectivity measures, model outputs, whatever.
 
-<img width="652" height="363" alt="Screenshot 2025-10-07 at 08 50 41" src="https://github.com/user-attachments/assets/3cbae77c-933f-4b9b-8e8d-1335674756e4" />  
+## 3. Agent
 
-- We begin in the "search space". From our set of possible tasks, an initial task is chosen by the user, or can be chosen randomly.  
-- Upon starting scanning, the participant is presented with the chosen task.  
-- As they are participating in the task, volumes are subject to real time reconstruction, and fed into AutoNeuro. For each new volume, the visual mask is applied, and our "metric" of mean FC in visual cortex is computed across the whole task.  
-- Following completion of a single task, this summary metric is fed to the "agent". In our case this is the Gaussian Process Regressor.
-- The metric taken from the task is now associated with the location in the task space that was sampled. The mapping of brain metric to task space is what the agent uses to select where next in the space to sample, based on uncertainty regarding said mapping.
-> - The optimiser will choose the next place to sample based on its hyper-parameters and based on uncertainty regarding the mapping.  
-- As this loop continues, the agent will search the task space until a manifold of metric values is mapped onto the search space. This effectively provides the user with an overview, across the task space, of how exactly the given metric varies. 
+- The agent is the model used to choose the next experimental block based on the brain metric to experiment space mapping. The main points to consider when designing the agent are; the model used, the internal configuration of the model, and the acquisition function.
+- The model used can be anything that would model the relationship between experiment and brain response. 
+- The default implementation is a Gaussian Process, which uses a covariance model called a Matern kernel. The Matern kernel is well suited for small, discrete space modelling. Other Gaussian Process covariance models could be used here (say a model better suited for modelling continuous spaces), or entirely different models (such as say, multi-armed bandits) based on the objective of the experiment.
+- The hyper-parameters that define how the model behaves need to be configured to the space and metric used. In the default implementation of the GP, these are things like the length scale, extent of noise modelling, or 
+- Finally, the acquisition function. Following the fitting of the covariance model onto the observed relationship, the model predicts brain metric values across the whole experiment space. 
+- This output is used in the acquisition function to choose the next task. In the default implementation, the Upper Confidence Bound (UCB) is used. In the demonstration study, the UCB can be altered by the user to weight the extent to which the models uncertainty about the brain-experiment relationship influences the next experiment to select. Note that again, any function can be used in place of UCB, depending on the goals of the user.
 
-## Task Selection Structure
+# Worked Example
 
-The task structure is built to run in blocks. Each block is a different type of task from the task space (see [here](https://github.com/Mimbero/AutoNeuro/wiki/Integrating_own_Experiment#task_spacejson) for more info on making a task space), with each task type being selected by the Bayesian Optimiser based on the [search metric](https://github.com/Mimbero/AutoNeuro/wiki/Integrating_own_Experiment#search-metric) used.  
-  
+We'll now walk through definition of each of the three main modules in a worked example.
+
+In our basic example, we are interested in how the brain responds to words that vary by emotional intensity and their presented stimulus type (whether they heard the word spoken, whether they read the word on the screen, or both). We also want to know how this varies across tasks of different cognitive loads (so target detection, 1-back, 2-back).
+
+The experiment space is therefore defined by three dimensions that have discrete points on their dimesnions. The three dimensions would be emotional intensity, stimulus type, and cognitive load. 
 
 ![task_selection(1)](https://github.com/user-attachments/assets/0636bbcc-b3bb-471d-bc90-3b16d796d43c)
 
+The animation uses simulated data. The top left figure is the defined experiment space, with the block line indicating the chosen task trajectory over time. Each experimental condition on each axis is given a single coordinate on that dimension. The cross sections of each of the dimensions defines a single experimental condition that could be presented to the participant.
 
-The animation shown above is using dummy data, but should make the task selection process more clear. The task space has a discrete number of task types (top left). For each task block presented to the participant (bottom), the summary metric is taken from the participant's brain. This metric is taken in by the Bayesian Optimiser (top right) and used to inform the choice of next task to sample. That task is then presented to the participant, and the process repeats, thereby closing the loop.
+For each task block presented to the participant (bottom figure), the summary metric is taken from the participant's brain. In this example, the brain metric is arbitrary. What is important in this example is AutoNeuro preprocesses and analyses the fMRI data recorded during each task block, and summarises each experimental block with a brain metric.
 
+The observation of an experimental condition and a given brain metric is used as input to the agent (top right). Here, we use the default Gaussian Process. The process chooses the next point in the experiment space to sample. That task is then presented to the participant, and the process repeats, closing the neuroadaptive loop.
