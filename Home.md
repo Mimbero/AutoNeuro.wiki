@@ -23,7 +23,7 @@ This wiki is divided into four sections:
 > Step-by-step systems-level guide to replicating the real-time system used in our pilot study. Think scanner connection, experiment delivery. 
 
 
-4. [Integrating Your Own Experiment](./Integrating_own_Experiment)
+4. [Integrating Your Own Experiment](./Integrating-your-own-Experiment)
 > How to adapt AutoNeuro to your own experimental design, including where to insert task logic.
 
 # Contact Us
