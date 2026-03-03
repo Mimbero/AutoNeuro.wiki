@@ -103,7 +103,7 @@ Restart Gadgetron (or start it if not running) and watch for the “Running on p
 
 ### Scanner Protocol
 
-Since we use a Siemen's Prisma 3T, we utilise FIRE (Siemen's Framework for Image Reconstruction), which is [an on-scanner image reconstruction add-in for Siemen's scanner configurations](https://cds.ismrm.org/protected/21MProceedings/PDFfiles/2089.html). We use the [CMRR multiband EPI protocol](https://www.cmrr.umn.edu/multiband) as it interacts seamlessly with the image reconstruction framework. You do not necessarily need to use this framework. Any sequence that performs reconstruction on-scanner, and exposes ICE image objects will work.
+Since we use a Siemen's Prisma 3T, we utilise FIRE, which is [an on-scanner image reconstruction add-in for Siemen's scanner configurations](https://cds.ismrm.org/protected/21MProceedings/PDFfiles/2089.html). We use the [CMRR multiband EPI protocol](https://www.cmrr.umn.edu/multiband) as it interacts seamlessly with the image reconstruction framework. You do not necessarily need to use this framework. Any sequence that performs reconstruction on-scanner, and exposes ICE image objects will work.
 
 ### Image Reconstruction
 
@@ -151,9 +151,9 @@ and install dependencies from the requirements file in AutoNeuro:
 pip install -r requirements.txt
 ```
 
-AutoNeuro is now set-up to run on the PC. From the project root, navigate to `autoNeuro/core/config.py` and ensure that the variable `port_number` is set to the same port you chose in the Gadgetron config (above example used 18000).
+AutoNeuro is now set-up to run on the PC. From the project root, navigate to `core/config.py` and ensure that the variable `port_number` is set to the same port you chose in the Gadgetron config (above example used 18000).
 
-Also ensure that these variables in config.py match your settings on the scanner:
+Also ensure that these variables in core/config.py match your settings on the scanner:
 1. tr_in_seconds - Duration taken to capture whole volume, needed to ensure timings are captured correctly.
 2. n_dummy_seconds - number of initial volumes to ignore whilst B0 normalises.
 3. image_dimensions - needed so AutoNeuro knows how many slices to wait for and to check the slices received are the right size.
