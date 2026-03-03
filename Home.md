@@ -25,8 +25,8 @@ The wiki is divided into four sections:
 > Step-by-step systems-level guide to replicating the real-time system used in our pilot study. Scanner connection, experiment delivery. 
 
 
-4. [Integrating Your Own Experiment](./Integrating-your-own-Experiment)
-> How to adapt AutoNeuro to your own experimental design, including where to insert task logic.
+4. [Running AutoNeuro](./Running-AutoNeuro
+> Example of how to run AutoNeuro with the default configuration, and how to adapt AutoNeuro to your own experimental design, including where to insert task logic.
 
 # Contact Us
 Oli Sherwood: oliver.sherwood@kcl.ac.uk
