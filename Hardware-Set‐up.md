@@ -40,7 +40,7 @@ The throughput for our set-up is as follows:
 **Software**
 
 * **Gadgetron** (on `intermediate-pc`) via **Conda** or **Docker** (see [here](https://gadgetron.readthedocs.io/en/latest/obtaining.html)).
-* **Python** (on `stimulus-pc`) - with AutoNeuro installed (see the README [here](https://github.com/Mimbero/AutoNeuro) for our installation guide).
+* **Python** (on `stimulus-pc`) - with AutoNeuro installed (see the README [here](https://github.com/DavidGHaydock/AutoNeuro) for our installation guide).
 
 ---
 
@@ -134,7 +134,7 @@ First, Python 3.10 is required for AutoNeuro to run. Ensure it is installed on t
 Next, download AutoNeuro, by `cd`-ing to your desired folder in the terminal and then running the command:
 
 ```
-git clone https://github.com/Mimbero/AutoNeuro.git
+git clone https://github.com/DavidGHaydock/AutoNeuro.git
 ```
 
 Following download, navigate to the root of the project folder (`cd /path/to/install/AutoNeuro`) and create a virtual environment for AutoNeuro to run inside:
